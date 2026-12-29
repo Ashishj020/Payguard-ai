@@ -1,0 +1,43 @@
+name: PayGuard AI CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  backend-lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install backend dependencies
+        run: |
+          pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch
+          pip install --no-cache-dir -r backend/requirements.txt
+      - name: Train synthetic models (CI check)
+        run: python scripts/train_models.py
+      - name: Lint with Ruff
+        run: ruff check backend scripts --select E,F,W,B --ignore E501,F401,E402,B008
+      - name: Run Pytest suite
+        env:
+          PYTHONPATH: .
+        run: pytest backend/tests -v
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build

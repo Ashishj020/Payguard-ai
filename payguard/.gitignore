@@ -1,0 +1,46 @@
+# Secrets & Environment
+.env
+.env.local
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Data & Local Databases (keep sample & small processed metadata if desired)
+data/payguard.db
+data/payguard.db-journal
+data/payguard.db-wal
+data/payguard.db-shm
+data/raw/*.csv
+data/processed/*.parquet
+data/processed/faiss_index/
+
+# Models (large binaries; re-generated via scripts/train_models.py)
+models/*.pt
+models/*.joblib
+models/*.pkl
+models/*.json
+!models/.gitkeep
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
